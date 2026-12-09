@@ -1,0 +1,23 @@
+{
+  "listen": ":8080",
+  "client_key_header": "X-API-Key",
+  "blocklist": ["stolen-key-1", "stolen-key-2"],
+  "routes": [
+    {
+      "pattern": "/api/users/:id",
+      "methods": ["GET", "PUT"],
+      "upstreams": ["http://127.0.0.1:9001", "http://127.0.0.1:9002"],
+      "balance": "hash",
+      "rate_limit": {"limit": 100, "window": "1s", "algo": "counter"},
+      "cache_ttl": "30s"
+    },
+    {
+      "pattern": "/static/*rest",
+      "methods": ["GET"],
+      "upstreams": ["http://127.0.0.1:9001"],
+      "balance": "round_robin",
+      "rate_limit": {"limit": 1000, "window": "1s", "algo": "log"},
+      "cache_ttl": "5m"
+    }
+  ]
+}

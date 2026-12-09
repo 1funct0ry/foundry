@@ -1,0 +1,10 @@
+2026-03-01T12:00:03Z INFO api latency_ms=42 status=200 path=/users user=u1
+2026-03-01T12:00:41Z INFO api latency_ms=55 status=200 path=/users user=u2
+2026-03-01T12:01:10Z ERROR api latency_ms=950 status=500 path=/orders user=u3 msg="db timeout"
+2026-03-01T12:01:52Z INFO api latency_ms=38 status=200 path=/users user=u1
+2026-03-01T12:02:05Z INFO web latency_ms=120 status=200 path=/home user=u4
+this line is malformed
+2026-03-01T12:03:30Z WARN api latency_ms=300 status=429 path=/orders user=u2
+2026-03-01T12:04:12Z INFO api latency_ms=47 status=200 path=/users user=u5
+2026-03-01T12:05:00Z ERROR web latency_ms=800 status=502 path=/home user=u6 msg="bad gateway"
+2026-03-01T12:05:44Z INFO api latency_ms=61 status=200 path=/orders user=u1

@@ -1,0 +1,8 @@
+OK
+"Ada Lovelace"
+(integer) 1
+(integer) 1
+1) "bob"
+2) "ada"
+(nil)
+ERR unknown command 'FOO'

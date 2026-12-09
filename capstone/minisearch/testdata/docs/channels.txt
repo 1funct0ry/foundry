@@ -1,0 +1,2 @@
+A channel passes values between goroutines. Use close to end a channel.
+A send on a closed channel panics.

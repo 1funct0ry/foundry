@@ -1,0 +1,7 @@
+SET user:1 Ada Lovelace
+GET user:1
+ZADD scores 90 ada
+ZADD scores 75 bob
+ZRANGE scores 0 -1
+GET missing
+FOO

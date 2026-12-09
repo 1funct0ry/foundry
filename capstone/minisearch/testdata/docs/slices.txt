@@ -1,0 +1,2 @@
+A slice is a view of an array. Use append to grow a slice by one element.
+The slice header holds a pointer, a length, and a capacity.

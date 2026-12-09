@@ -1,0 +1,8 @@
+c Coordinates. The straight-line distance of every edge is not larger than its weight.
+p aux sp co 6
+v 1 0 0
+v 2 7 0
+v 3 9 0
+v 4 20 0
+v 5 15 1
+v 6 9 2

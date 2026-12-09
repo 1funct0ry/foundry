@@ -1,0 +1,2 @@
+A map is a hash table. A slice cannot be a map key because a slice is not comparable.
+Use delete to remove a key from a map.

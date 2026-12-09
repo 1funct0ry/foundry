@@ -1,0 +1,9 @@
+a
+b
+<<<<<<< HEAD
+ours
+=======
+theirs
+>>>>>>> feature
+d
+e
