@@ -17,7 +17,7 @@ A capstone is a complete program that other people can run. The modules taught y
 
 ## Rules for all capstones
 
-**Where to put it.** Each project has its own folder under `capstone/`. The folder is part of the `dsa-course` Go module, so a project can import your packages from `ds/` and `algo/`. The library code is in the project folder. The `main` package is in `cmd/<name>/`.
+**Where to put it.** Each project has its own folder under `capstone/`. The folder is part of the `foundry` Go module, so a project can import your packages from `ds/` and `algo/`. The library code is in the project folder. The `main` package is in `cmd/<name>/`.
 
 ```text
 capstone/<project>/
