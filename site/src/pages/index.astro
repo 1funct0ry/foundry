@@ -10,17 +10,14 @@ const stats = [
   <div class="relative overflow-hidden">
     <div class="hero-glow pointer-events-none absolute inset-0"></div>
     <section class="relative mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pt-28">
-      <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
-        <span class="size-1.5 rounded-full bg-accent"></span> Learn by building, in Go
-      </p>
       <h1 class="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
-        Data structures and algorithms, <span class="text-accent">forged by hand.</span>
+        Data Structures and Algorithms in Go
       </h1>
       <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-        A practical course for working developers. Build every structure from scratch, test it, benchmark it, then use it to solve real problems. Tasks and questions only: no hints, no solutions.
+        A hands-on course for working developers. You implement each data structure yourself, test and benchmark it, then use it to solve LeetCode problems. The course gives tasks and questions only, with no hints or solutions.
       </p>
       <div class="mt-9 flex flex-wrap gap-3">
-        <a href={url('/about/')} class="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:opacity-90">Start the course</a>
+        <a href={url('/about/')} class="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:opacity-90">Start reading</a>
         <a href={url('/code/')} class="rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-medium transition hover:bg-surface-2">Browse the code</a>
       </div>
       <dl class="mt-16 grid max-w-2xl grid-cols-2 gap-6 sm:grid-cols-4">
@@ -31,8 +28,8 @@ const stats = [
     </section>
   </div>
   <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-    <h2 class="text-xl font-semibold tracking-tight">The path</h2>
-    <p class="mt-1 text-sm text-muted">Work through the phases in order. Each module builds on the packages before it.</p>
+    <h2 class="text-xl font-semibold tracking-tight">Contents</h2>
+    <p class="mt-1 text-sm text-muted">Do the phases in order. Later modules use the packages you wrote in earlier ones.</p>
     <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {phases.map((s) => (
         <a href={url(s.href)} class="group rounded-2xl border border-border bg-surface p-5 transition hover:border-accent">
@@ -47,7 +44,7 @@ const stats = [
       ))}
       <a href={url('/capstones/')} class="rounded-2xl border border-dashed border-border bg-surface p-5 transition hover:border-accent">
         <p class="font-mono text-xs text-accent">Capstones</p>
-        <h3 class="mt-2 font-semibold">Ship something real</h3>
+        <h3 class="mt-2 font-semibold">Larger projects</h3>
         <p class="mt-1 text-xs text-muted">{capstones.length} projects</p>
         <ul class="mt-4 space-y-1 text-sm text-muted">{capstones.slice(0, 4).map((c) => <li class="truncate">{c.title}</li>)}<li class="opacity-60">+ {capstones.length - 4} more</li></ul>
       </a>
