@@ -1,0 +1,77 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<button id="search-open" type="button" class="hidden h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm text-muted transition hover:text-fg sm:flex">
+  <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  Search <kbd class="ml-6 rounded border border-border px-1.5 font-mono text-[0.7rem]">⌘K</kbd>
+</button>
+<button id="search-open-m" type="button" aria-label="Search" class="grid size-9 place-items-center rounded-lg border border-border bg-surface text-muted sm:hidden">
+  <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+</button>
+<dialog id="search" data-base={base} class="m-auto mt-[12vh] w-[min(40rem,92vw)] rounded-2xl border border-border bg-surface p-0 text-fg shadow-2xl">
+  <input id="search-input" type="search" placeholder="Search lessons…" autocomplete="off" class="w-full rounded-t-2xl border-b border-border bg-transparent px-5 py-4 text-base outline-none placeholder:text-muted" />
+  <ul id="search-results" class="max-h-[50vh] overflow-y-auto p-2 text-sm"></ul>
+  <p id="search-hint" class="px-5 py-3 text-xs text-muted">Type to search all modules, capstones and notes.</p>
+</dialog>
+<script>
+  const dlg = document.getElementById('search') as HTMLDialogElement;
+  const input = document.getElementById('search-input') as HTMLInputElement;
+  const list = document.getElementById('search-results') as HTMLUListElement;
+  const hint = document.getElementById('search-hint') as HTMLElement;
+  const base = dlg.dataset.base ?? '';
+  let pf: any;
+  let sel = -1;
+  const open = () => { dlg.showModal(); input.focus(); input.select(); };
+  document.getElementById('search-open')?.addEventListener('click', open);
+  document.getElementById('search-open-m')?.addEventListener('click', open);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : open(); }
+  });
+  async function load() {
+    if (pf) return pf;
+    try {
+      pf = await import(/* @vite-ignore */ `${base}/pagefind/pagefind.js`);
+      await pf.options({ basePath: `${base}/pagefind/`, baseUrl: `${base}/` });
+    } catch { pf = null; }
+    return pf;
+  }
+  const mark = (i: number) => {
+    sel = i;
+    [...list.children].forEach((li, n) => li.firstElementChild?.classList.toggle('bg-accent-soft', n === i));
+    (list.children[i] as HTMLElement | undefined)?.scrollIntoView({ block: 'nearest' });
+  };
+  let t: number;
+  input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 120); });
+  async function run() {
+    const q = input.value.trim();
+    list.replaceChildren(); sel = -1;
+    if (!q) { hint.hidden = false; hint.textContent = 'Type to search all modules, capstones and notes.'; return; }
+    const p = await load();
+    if (!p) { hint.hidden = false; hint.textContent = 'Search index is only available in the built site (npm run build).'; return; }
+    const res = await p.search(q);
+    const items = await Promise.all(res.results.slice(0, 8).map((r: any) => r.data()));
+    hint.hidden = items.length > 0;
+    hint.textContent = 'No results.';
+    for (const d of items) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = d.url;
+      a.className = 'block rounded-lg px-3 py-2.5';
+      const h = document.createElement('div');
+      h.className = 'font-medium';
+      h.textContent = d.meta?.title ?? d.url;
+      const ex = document.createElement('div');
+      ex.className = 'mt-0.5 line-clamp-2 text-xs text-muted [&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-accent';
+      ex.innerHTML = d.excerpt; // pagefind output: text escaped, only <mark> added
+      a.append(h, ex); li.append(a); list.append(li);
+    }
+    if (items.length) mark(0);
+  }
+  input.addEventListener('keydown', (e) => {
+    const n = list.children.length;
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (n) mark((sel + 1) % n); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (n) mark((sel - 1 + n) % n); }
+    else if (e.key === 'Enter' && sel >= 0) { (list.children[sel].firstElementChild as HTMLAnchorElement).click(); }
+  });
+</script>

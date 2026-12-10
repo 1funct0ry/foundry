@@ -1,0 +1,14 @@
+---
+import { url } from '../lib/course';
+const { entries } = Astro.props;
+---
+<ul class="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface text-sm">
+  {entries.map((e: any) => (
+    <li>
+      <a href={url(`/code/${e.path}/`)} class="flex items-center gap-3 px-4 py-2.5 transition hover:bg-accent-soft">
+        <span class="text-muted">{e.isDir ? '▸' : '·'}</span>
+        <span class:list={['font-mono', e.isDir && 'font-medium']}>{e.name}{e.isDir ? '/' : ''}</span>
+      </a>
+    </li>
+  ))}
+</ul>

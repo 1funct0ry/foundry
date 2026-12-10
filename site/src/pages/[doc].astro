@@ -1,0 +1,10 @@
+---
+import Docs from '../layouts/Docs.astro';
+import { sections, getDoc, renderDoc } from '../lib/course';
+export function getStaticPaths() {
+  return sections.filter((s) => s.kind === 'doc').map((s) => ({ params: { doc: s.href.replaceAll('/', '') }, props: { file: s.file } }));
+}
+const d = getDoc('doc', Astro.props.file);
+const { html, headings } = await renderDoc(d);
+---
+<Docs title={d.title} headings={headings}><Fragment set:html={html} /></Docs>

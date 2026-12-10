@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { sections, modules, capstones, problemCount, url } from '../lib/course';
+const phases = sections.filter((s) => s.kind === 'phase');
+const stats = [
+  [phases.length, 'phases'], [modules.length, 'modules'], [problemCount, 'LeetCode problems'], [capstones.length, 'capstones'],
+];
+---
+<Base>
+  <div class="relative overflow-hidden">
+    <div class="hero-glow pointer-events-none absolute inset-0"></div>
+    <section class="relative mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pt-28">
+      <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
+        <span class="size-1.5 rounded-full bg-accent"></span> Learn by building, in Go
+      </p>
+      <h1 class="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
+        Data structures and algorithms, <span class="text-accent">forged by hand.</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        A practical course for working developers. Build every structure from scratch, test it, benchmark it, then use it to solve real problems. Tasks and questions only: no hints, no solutions.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href={url('/about/')} class="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:opacity-90">Start the course</a>
+        <a href={url('/code/')} class="rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-medium transition hover:bg-surface-2">Browse the code</a>
+      </div>
+      <dl class="mt-16 grid max-w-2xl grid-cols-2 gap-6 sm:grid-cols-4">
+        {stats.map(([n, l]) => (
+          <div><dt class="text-3xl font-semibold tracking-tight">{n}</dt><dd class="mt-1 text-sm text-muted">{l}</dd></div>
+        ))}
+      </dl>
+    </section>
+  </div>
+  <section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+    <h2 class="text-xl font-semibold tracking-tight">The path</h2>
+    <p class="mt-1 text-sm text-muted">Work through the phases in order. Each module builds on the packages before it.</p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {phases.map((s) => (
+        <a href={url(s.href)} class="group rounded-2xl border border-border bg-surface p-5 transition hover:border-accent">
+          <p class="font-mono text-xs text-accent">{s.title.split(':')[0]}</p>
+          <h3 class="mt-2 font-semibold">{s.title.split(': ')[1]}</h3>
+          <p class="mt-1 text-xs text-muted">Modules {s.items[0].n}–{s.items.at(-1)!.n}</p>
+          <ul class="mt-4 space-y-1 text-sm text-muted">
+            {s.items.slice(0, 4).map((i) => <li class="truncate">{i.title}</li>)}
+            {s.items.length > 4 && <li class="opacity-60">+ {s.items.length - 4} more</li>}
+          </ul>
+        </a>
+      ))}
+      <a href={url('/capstones/')} class="rounded-2xl border border-dashed border-border bg-surface p-5 transition hover:border-accent">
+        <p class="font-mono text-xs text-accent">Capstones</p>
+        <h3 class="mt-2 font-semibold">Ship something real</h3>
+        <p class="mt-1 text-xs text-muted">{capstones.length} projects</p>
+        <ul class="mt-4 space-y-1 text-sm text-muted">{capstones.slice(0, 4).map((c) => <li class="truncate">{c.title}</li>)}<li class="opacity-60">+ {capstones.length - 4} more</li></ul>
+      </a>
+    </div>
+  </section>
+</Base>

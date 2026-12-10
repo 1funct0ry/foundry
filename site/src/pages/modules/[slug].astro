@@ -1,0 +1,21 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import { modules, getDoc, renderDoc, url } from '../../lib/course';
+export function getStaticPaths() {
+  return modules.map((m) => ({ params: { slug: m.slug }, props: { m } }));
+}
+const { m } = Astro.props;
+const d = getDoc('module', m.section.file, m.n);
+const { html, headings } = await renderDoc(d);
+---
+<Docs
+  title={m.title}
+  eyebrow={`${m.section.title.split(':')[0]} · Module ${m.n} of ${modules.length}`}
+  headings={headings}
+  chips={[
+    { label: m.pkg, href: url(`/code/${m.pkg}/`), mono: true },
+    { label: `problems/m${String(m.n).padStart(2, '0')}`, href: url(`/code/problems/m${String(m.n).padStart(2, '0')}/`), mono: true },
+  ]}
+>
+  <Fragment set:html={html} />
+</Docs>

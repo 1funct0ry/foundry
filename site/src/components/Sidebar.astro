@@ -1,0 +1,33 @@
+---
+import { sections, url } from '../lib/course';
+const { current } = Astro.props;
+const here = (href: string) => url(href) === current;
+const link = 'block rounded-md px-2.5 py-1.5 text-[0.84rem] transition';
+const on = 'bg-accent-soft font-medium text-accent';
+const off = 'text-muted hover:bg-surface-2 hover:text-fg';
+---
+<nav aria-label="Course" class="space-y-1 text-sm">
+  {sections.map((s) =>
+    s.kind === 'doc' ? (
+      <a href={url(s.href)} class:list={[link, 'font-medium', here(s.href) ? on : off]}>{s.title}</a>
+    ) : (
+      <details class="group" open={s.items.some((i) => here(i.href)) || (s.kind === 'capstones' && here(s.href))}>
+        <summary class="flex cursor-pointer list-none items-center justify-between rounded-md px-2.5 py-1.5 text-[0.84rem] font-semibold hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
+          {s.title.replace(/^Phase /, 'Phase ')}
+          <svg class="size-3.5 text-muted transition group-open:rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+        </summary>
+        <ul class="ml-2.5 mt-0.5 space-y-px border-l border-border pl-2">
+          {s.kind === 'capstones' && <li><a href={url(s.href)} class:list={[link, here(s.href) ? on : off]}>Overview and rules</a></li>}
+          {s.items.map((i) => (
+            <li>
+              <a href={url(i.href)} class:list={[link, 'flex gap-2', here(i.href) ? on : off]}>
+                <span class="w-5 shrink-0 font-mono text-[0.72rem] leading-5 opacity-70">{i.kind === 'module' ? String(i.n).padStart(2, '0') : 'C' + i.n}</span>
+                <span>{i.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ),
+  )}
+</nav>

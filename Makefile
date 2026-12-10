@@ -42,7 +42,7 @@ M34 := ds/concurrent
 CAPSTONES := $(notdir $(wildcard capstone/*/cmd/*))
 
 .DEFAULT_GOAL := help
-.PHONY: help test test-m test-capstone race bench vet fmt build-capstones run clean skills skills-check
+.PHONY: site-dev site-build help test test-m test-capstone race bench vet fmt build-capstones run clean skills skills-check
 
 help: ## List the targets
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -95,3 +95,9 @@ skills-check: ## Fail if a skill copy differs from .agents/skills
 
 clean: ## Remove built binaries
 	rm -rf bin
+
+site-dev: ## Run the course website locally (needs Node 22+)
+	cd site && npm install && npm run dev
+
+site-build: ## Build the course website into site/dist
+	cd site && npm ci && npm run build

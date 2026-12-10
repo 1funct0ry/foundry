@@ -1,0 +1,47 @@
+---
+import Base from './Base.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Toc from '../components/Toc.astro';
+import { flat, url } from '../lib/course';
+const { title, headings = [], eyebrow, chips = [], description } = Astro.props;
+const current = Astro.url.pathname;
+const i = flat.findIndex((p) => url(p.href) === current);
+const prev = i > 0 ? flat[i - 1] : undefined;
+const next = i >= 0 ? flat[i + 1] : undefined;
+---
+<Base title={title} description={description}>
+  <div class="mx-auto grid max-w-[90rem] gap-x-10 px-4 sm:px-6 lg:grid-cols-[16.5rem_minmax(0,1fr)] xl:grid-cols-[16.5rem_minmax(0,1fr)_13rem]">
+    <div id="side-backdrop" class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden"></div>
+    <aside id="side" class="fixed inset-y-0 left-0 z-50 hidden w-72 overflow-y-auto border-r border-border bg-bg p-4 lg:sticky lg:top-14 lg:z-0 lg:block lg:h-[calc(100vh-3.5rem)] lg:w-auto lg:border-0 lg:bg-transparent lg:px-0 lg:py-8">
+      <Sidebar current={current} />
+    </aside>
+    <main class="min-w-0 py-10 lg:py-12">
+      <article data-pagefind-body>
+        {eyebrow && <p class="mb-3 font-mono text-xs uppercase tracking-wider text-accent">{eyebrow}</p>}
+        <h1 data-pagefind-meta="title" class="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+        {chips.length > 0 && (
+          <div class="mt-5 flex flex-wrap gap-2 text-xs">
+            {chips.map((c: any) => (
+              <a href={c.href} class="rounded-full border border-border bg-surface px-3 py-1 text-muted transition hover:text-fg">
+                <span class:list={[c.mono && 'font-mono']}>{c.label}</span>
+              </a>
+            ))}
+          </div>
+        )}
+        <div class="prose prose-zed dark:prose-invert mt-8"><slot /></div>
+      </article>
+      <nav class="mt-16 grid gap-3 border-t border-border pt-8 sm:grid-cols-2">
+        {prev ? <a href={url(prev.href)} class="rounded-xl border border-border bg-surface p-4 transition hover:border-accent"><span class="text-xs text-muted">← Previous</span><span class="mt-1 block font-medium">{prev.title}</span></a> : <span />}
+        {next && <a href={url(next.href)} class="rounded-xl border border-border bg-surface p-4 text-right transition hover:border-accent"><span class="text-xs text-muted">Next →</span><span class="mt-1 block font-medium">{next.title}</span></a>}
+      </nav>
+    </main>
+    <div class="py-12"><Toc headings={headings} /></div>
+  </div>
+  <script>
+    const side = document.getElementById('side')!;
+    const bd = document.getElementById('side-backdrop')!;
+    const toggle = (o: boolean) => { side.classList.toggle('hidden', !o); bd.classList.toggle('hidden', !o); };
+    document.getElementById('menu-btn')?.addEventListener('click', () => toggle(side.classList.contains('hidden')));
+    bd.addEventListener('click', () => toggle(false));
+  </script>
+</Base>

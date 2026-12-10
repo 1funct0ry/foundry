@@ -1,0 +1,18 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import { capstones, getDoc, renderDoc, url } from '../../lib/course';
+export function getStaticPaths() {
+  return capstones.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const d = getDoc('capstone', c.section.file, c.n);
+const { html, headings } = await renderDoc(d);
+---
+<Docs
+  title={c.title}
+  eyebrow={`Capstone ${c.n} of ${capstones.length}`}
+  headings={headings}
+  chips={[{ label: c.pkg, href: url(`/code/${c.pkg.replace(/\/$/, '')}/`), mono: true }]}
+>
+  <Fragment set:html={html} />
+</Docs>

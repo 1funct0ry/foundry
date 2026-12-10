@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import DirList from '../../components/DirList.astro';
+import { codeFiles, codeDirs, dirEntries, readFile, renderCode, renderMarkdown, rewriteLinks, langOf, url, GH } from '../../lib/course';
+export function getStaticPaths() {
+  return [...codeDirs, ...codeFiles].map((p) => ({ params: { path: p }, props: { isDir: codeDirs.has(p) } }));
+}
+const p = Astro.params.path as string;
+const { isDir } = Astro.props;
+const parts = p.split('/');
+const crumbs = parts.map((name, i) => ({ name, href: url(`/code/${parts.slice(0, i + 1).join('/')}/`) }));
+let html = '';
+let size = '';
+if (!isDir) {
+  const src = readFile(p);
+  size = `${src.split('\n').length} lines`;
+  html = p.endsWith('.md') ? (await renderMarkdown(rewriteLinks(src, p))).html : await renderCode(src, langOf(p));
+}
+---
+<Base title={p}>
+  <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6" data-pagefind-ignore>
+    <nav class="flex flex-wrap items-center gap-1 font-mono text-sm text-muted">
+      <a href={url('/code/')} class="hover:text-fg">code</a>
+      {crumbs.map((c) => (<><span>/</span><a href={c.href} class="hover:text-fg">{c.name}</a></>))}
+    </nav>
+    {isDir ? (
+      <div class="mt-6"><DirList entries={dirEntries(p)} /></div>
+    ) : (
+      <>
+        <div class="mt-4 flex items-center justify-between text-xs text-muted">
+          <span>{size}</span>
+          <a href={`${GH}/blob/main/${p}`} class="rounded-md border border-border bg-surface px-2.5 py-1 hover:text-fg">View on GitHub ↗</a>
+        </div>
+        <div class="prose prose-zed dark:prose-invert mt-3"><Fragment set:html={html} /></div>
+      </>
+    )}
+  </main>
+</Base>

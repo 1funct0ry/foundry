@@ -1,0 +1,8 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import { sections, getDoc, renderDoc } from '../../lib/course';
+const s = sections.find((x) => x.kind === 'capstones')!;
+const d = getDoc('overview', s.file);
+const { html, headings } = await renderDoc(d);
+---
+<Docs title={d.title} headings={headings}><Fragment set:html={html} /></Docs>

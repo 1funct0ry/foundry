@@ -173,3 +173,14 @@ Run `staticcheck` with the same Go version as the course. If `scripts/module-rep
 - Write a doc comment for each exported name, with its time complexity, space complexity, and whether it is safe for concurrent use.
 - A capstone uses only your own packages and the Go standard library. It needs tests, benchmarks, and a `README.md` with your design choices and the answers to its questions.
 - If you edit the [Makefile](Makefile), indent recipes with tabs, not spaces.
+
+## Course website
+
+The course renders as a static site (Astro + Tailwind) from the markdown in `course/` and the Go files in this repo. Nothing is copied by hand.
+
+```bash
+make site-dev     # local dev server
+make site-build   # production build into site/dist (includes the search index)
+```
+
+Pushing to `main` deploys it through `.github/workflows/pages.yml`. In the repository settings, set Pages > Source to "GitHub Actions" once.
